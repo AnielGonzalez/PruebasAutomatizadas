@@ -1,0 +1,214 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 5,
+    "passes": 5,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-08-09T02:18:56.785Z",
+    "end": "2025-08-09T02:19:15.467Z",
+    "duration": 18682,
+    "testsRegistered": 5,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "cc97fd68-b240-4439-9b48-90d76e931373",
+      "title": "",
+      "fullFile": "C:\\Users\\Aniel\\Desktop\\proyecto-crud\\pruebas.automaticas.js",
+      "file": "\\pruebas.automaticas.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "0a52e8f1-26bd-4e52-81c5-42a4fb1f9cf7",
+          "title": "Pruebas CRUD Administrador de Tareas",
+          "fullFile": "C:\\Users\\Aniel\\Desktop\\proyecto-crud\\pruebas.automaticas.js",
+          "file": "\\pruebas.automaticas.js",
+          "beforeHooks": [
+            {
+              "title": "\"before each\" hook in \"Pruebas CRUD Administrador de Tareas\"",
+              "fullTitle": "Pruebas CRUD Administrador de Tareas \"before each\" hook in \"Pruebas CRUD Administrador de Tareas\"",
+              "timedOut": false,
+              "duration": 1089,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await new Builder().forBrowser(\"chrome\").build();\nawait driver.get(URL);",
+              "err": {},
+              "uuid": "1a9dc1a3-72e1-4831-8143-e005c0f576c0",
+              "parentUUID": "0a52e8f1-26bd-4e52-81c5-42a4fb1f9cf7",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after each\" hook in \"Pruebas CRUD Administrador de Tareas\"",
+              "fullTitle": "Pruebas CRUD Administrador de Tareas \"after each\" hook in \"Pruebas CRUD Administrador de Tareas\"",
+              "timedOut": false,
+              "duration": 49,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.quit();",
+              "err": {},
+              "uuid": "c778fd26-7912-485b-9ca9-c444ae2c8854",
+              "parentUUID": "0a52e8f1-26bd-4e52-81c5-42a4fb1f9cf7",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Crear tarea (camino feliz)",
+              "fullTitle": "Pruebas CRUD Administrador de Tareas Crear tarea (camino feliz)",
+              "timedOut": false,
+              "duration": 1752,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await addTask(driver, \"Comprar leche\", \"Leche entera 2L\", \"alta\", \"2025-12-31\");\nconst titles = await getTaskTitles(driver);\nassert(titles.includes(\"Comprar leche\"), \"No se creó la tarea\");",
+              "err": {},
+              "uuid": "520698f2-82b9-40d9-82fd-e5eb14f71379",
+              "parentUUID": "0a52e8f1-26bd-4e52-81c5-42a4fb1f9cf7",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Intentar crear tarea sin título (prueba negativa)",
+              "fullTitle": "Pruebas CRUD Administrador de Tareas Intentar crear tarea sin título (prueba negativa)",
+              "timedOut": false,
+              "duration": 1743,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await addTask(driver, \"\", \"Sin título\", \"media\", \"2025-12-31\");\nconst titles = await getTaskTitles(driver);\nassert(!titles.includes(\"\"), \"Se creó tarea sin título\");",
+              "err": {},
+              "uuid": "a0558caf-efc0-44ea-8331-b742fd68bee5",
+              "parentUUID": "0a52e8f1-26bd-4e52-81c5-42a4fb1f9cf7",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Editar tarea (camino feliz)",
+              "fullTitle": "Pruebas CRUD Administrador de Tareas Editar tarea (camino feliz)",
+              "timedOut": false,
+              "duration": 3410,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Primero crea una tarea para editar\nawait addTask(driver, \"Comprar leche\", \"Leche entera 2L\", \"alta\", \"2025-12-31\");\nawait editFirstTask(driver, \"Comprar pan integral\");\nconst titles = await getTaskTitles(driver);\nassert(titles.includes(\"Comprar pan integral\"), \"No se editó la tarea\");",
+              "err": {},
+              "uuid": "a770f819-c3ea-4b79-8b64-b14605cc2611",
+              "parentUUID": "0a52e8f1-26bd-4e52-81c5-42a4fb1f9cf7",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Eliminar tarea (camino feliz)",
+              "fullTitle": "Pruebas CRUD Administrador de Tareas Eliminar tarea (camino feliz)",
+              "timedOut": false,
+              "duration": 3296,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Primero crea una tarea para eliminar\nawait addTask(driver, \"Comprar pan integral\", \"Pan integral 500g\", \"media\", \"2025-12-31\");\nawait deleteFirstTask(driver);\nconst titles = await getTaskTitles(driver);\nassert(!titles.includes(\"Comprar pan integral\"), \"No se eliminó la tarea\");",
+              "err": {},
+              "uuid": "defd89ae-37cb-42cc-913d-7e4b3f837e07",
+              "parentUUID": "0a52e8f1-26bd-4e52-81c5-42a4fb1f9cf7",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Crear tarea sin fecha (prueba de límites)",
+              "fullTitle": "Pruebas CRUD Administrador de Tareas Crear tarea sin fecha (prueba de límites)",
+              "timedOut": false,
+              "duration": 1738,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await addTask(driver, \"Tarea sin fecha\", \"Debe usar fecha actual\", \"baja\", \"\");\nconst titles = await getTaskTitles(driver);\nassert(titles.includes(\"Tarea sin fecha\"), \"No se creó la tarea sin fecha\");",
+              "err": {},
+              "uuid": "a3234078-4120-4ba1-90d5-5f9bb4122519",
+              "parentUUID": "0a52e8f1-26bd-4e52-81c5-42a4fb1f9cf7",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "520698f2-82b9-40d9-82fd-e5eb14f71379",
+            "a0558caf-efc0-44ea-8331-b742fd68bee5",
+            "a770f819-c3ea-4b79-8b64-b14605cc2611",
+            "defd89ae-37cb-42cc-913d-7e4b3f837e07",
+            "a3234078-4120-4ba1-90d5-5f9bb4122519"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 11939,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 30000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.7.1"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.2.0"
+    }
+  }
+}

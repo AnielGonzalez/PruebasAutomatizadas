@@ -1,0 +1,25 @@
+{
+  "name": "proyecto-crud",
+  "version": "1.0.0",
+  "description": "-Estudiante: Alexander Gonzalez -Matricula: 2021-0827",
+  "main": "script.js",
+  "devDependencies": {
+    "mocha": "^11.7.1",
+    "mochawesome": "^7.1.3",
+    "selenium-webdriver": "^4.34.0"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AnielGonzalez/ProyectoCrud.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/AnielGonzalez/ProyectoCrud/issues"
+  },
+  "mocha": "11.7.1"
+}
